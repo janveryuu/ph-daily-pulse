@@ -2,8 +2,12 @@ name: daily-update
 
 on:
   schedule:
-    - cron: "17 1 * * *"   # 9:17 AM PHT daily
+    - cron: "17 * * * *"   # every hour at :17
   workflow_dispatch:
+
+concurrency:
+  group: update
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -23,5 +27,5 @@ jobs:
           git config user.email "241925049+janveryuu@users.noreply.github.com"
           git add -A
           git diff --cached --quiet && exit 0
-          git commit -m "data: daily update $(date -u +%F)"
-          git push
+          git commit -m "data: hourly snapshot $(date -u +%F\ %H:00)"
+          git pull --rebase -q && git push

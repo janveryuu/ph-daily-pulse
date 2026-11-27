@@ -59,11 +59,27 @@ def sparkline(values, color, w=720, h=160, pad=24):
             f'</svg>')
 
 
+HOURLY = os.path.join(ROOT, "data", "hourly.csv")
+
+
+def log_hourly(usd_php):
+    c = get("https://api.open-meteo.com/v1/forecast?latitude=14.07&longitude=120.63"
+            "&current=temperature_2m,relative_humidity_2m,wind_speed_10m")["current"]
+    new = not os.path.exists(HOURLY)
+    with open(HOURLY, "a", newline="") as f:
+        wr = csv.writer(f)
+        if new:
+            wr.writerow(["time_utc", "temp_c", "humidity_pct", "wind_kmh", "usd_php"])
+        wr.writerow([datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
+                     c["temperature_2m"], c["relative_humidity_2m"], c["wind_speed_10m"], usd_php])
+
+
 def main():
     rows = [r for r in load() if r["date_utc"] != datetime.now(timezone.utc).strftime("%Y-%m-%d")]
     today = fetch()
     rows.append({k: str(v) for k, v in today.items()})
     save(rows)
+    log_hourly(today["usd_php"])
 
     last = rows[-90:]
     with open(os.path.join(ROOT, "data", "usd_php.svg"), "w") as f:
@@ -77,7 +93,7 @@ def main():
     with open(os.path.join(ROOT, "README.md"), "w", encoding="utf-8") as f:
         f.write(f"""# PH Daily Pulse
 
-Daily automated snapshot of **Nasugbu, Batangas weather** and the **USD → PHP exchange rate**, collected by GitHub Actions.
+Hourly automated snapshot of **Nasugbu, Batangas weather** and the **USD → PHP exchange rate**, collected by GitHub Actions.
 
 _Last updated: {updated} · {len(rows)} days tracked_
 
@@ -92,7 +108,7 @@ _Last updated: {updated} · {len(rows)} days tracked_
 |---|---|---|---|
 {recent}
 
-Data: [Open-Meteo](https://open-meteo.com) · [ExchangeRate-API](https://www.exchangerate-api.com). Full history in [`data/daily.csv`](data/daily.csv).
+Data: [Open-Meteo](https://open-meteo.com) · [ExchangeRate-API](https://www.exchangerate-api.com). Daily history in [`data/daily.csv`](data/daily.csv), hourly readings in [`data/hourly.csv`](data/hourly.csv).
 """)
     print(f"ok {today}")
 
