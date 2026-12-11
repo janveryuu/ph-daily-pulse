@@ -2,7 +2,7 @@
 
 Hourly automated snapshot of **Nasugbu, Batangas weather** and the **USD → PHP exchange rate**, collected by GitHub Actions.
 
-_Last updated: Dec 11, 2026 11:33 AM PHT · 15 days tracked_
+_Last updated: Dec 12, 2026 04:57 AM PHT · 15 days tracked_
 
 ## USD → PHP (last 90 days)
 ![USD/PHP](data/usd_php.svg)
@@ -13,7 +13,7 @@ _Last updated: Dec 11, 2026 11:33 AM PHT · 15 days tracked_
 ## Last 7 days
 | Date (UTC) | Temp max / min °C | Rain mm | 1 USD in PHP |
 |---|---|---|---|
-| 2026-12-11 | 32.4 / 25.7 | 2.4 | 64.1524 |
+| 2026-12-11 | 32.7 / 25.6 | 0.0 | 64.1524 |
 | 2026-12-10 | 33.1 / 24.6 | 0.4 | 64.1882 |
 | 2026-12-09 | 33.0 / 25.6 | 0.5 | 64.1826 |
 | 2026-12-08 | 31.7 / 24.9 | 0.5 | 64.1941 |
